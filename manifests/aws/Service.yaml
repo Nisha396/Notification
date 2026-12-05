@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-service-lb
+  namespace: notification-namespace
+  labels:
+        app: notif-app
+  annotations:
+    description: "This is a service load balancer for my notification application deployed in AWS EKS"
+spec:
+  type: LoadBalancer
+  selector:
+    app: notif-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
