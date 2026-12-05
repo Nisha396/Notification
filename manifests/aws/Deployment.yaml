@@ -18,43 +18,43 @@ spec:
         app: notif-app
     spec:
       containers:
-      - name: notification-container
-        image: 379022718188.dkr.ecr.us-west-2.amazonaws.com/notification-repo:latest
-        imagePullPolicy: Always
-        ports:
-        - containerPort: 8080
-        env:
-          - name: SPRING_DATASOURCE_USERNAME
-            valueFrom:
+        - name: notification-container
+          image: 379022718188.dkr.ecr.us-west-2.amazonaws.com/notification-repo:latest
+          imagePullPolicy: Always
+          ports:
+           - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
                 secretKeyRef:
                   name: notification-secret
                   key: username
-          - name: SPRING_DATASOURCE_PASSWORD
-            valueFrom:
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
                 secretKeyRef:
                   name: notification-secret
                   key: password
-          - name: SPRING_DATASOURCE_URL
-            valueFrom:
-              configMapKeyRef:
-                    name: notification-config
-                    key: value
-        resources:
-          limits:
-            memory: "512Mi"
-            cpu: "500m"
-          requests:
-            memory: "256Mi"
-            cpu: "250m"
-        livenessProbe:
-          httpGet:
-            path: /actuator/health/liveness
-            port: 8080
-          initialDelaySeconds: 30
-          periodSeconds: 15
-        readinessProbe:
-          httpGet:
-            path: /actuator/health/readiness
-            port: 8080
-          initialDelaySeconds: 20
-          periodSeconds: 10
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: notification-config
+                  key: value
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
