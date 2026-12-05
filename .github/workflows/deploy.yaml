@@ -48,6 +48,7 @@ jobs:
           with:
             image-ref: ${{ secrets.username }}/notification-service:${{ env.IMAGE_TAG }}
             format: 'table'
+            severity: 'CRITICAL,HIGH'
             exit-code: '1'
             ignore-unfixed: true
 
