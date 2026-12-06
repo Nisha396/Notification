@@ -71,6 +71,7 @@ Legacy Local / Minikube Architecture Reference
 🔄 End-to-End Request & Deployment Flow
 
 1. Runtime Event Flow (Asynchronous Decoupling)
+
 a. Client sends a POST request to the AWS LoadBalancer endpoint.
 
 b. Spring Boot Producer validates the payload and publishes an event to the Apache Kafka topic (kafka:9092).
@@ -163,15 +164,15 @@ kubectl apply -n argocd --server-side --force-conflicts -f [https://raw.githubus
 
 3. **Verify Pods, Services & End-to-End Persistence**
 
-# Check running pods in application namespace
+Check running pods in application namespace
 
 kubectl get pods -n notification-namespace
 
-# Verify PostgreSQL table and persisted Kafka messages
+Verify PostgreSQL table and persisted Kafka messages
 
 kubectl exec -it deployment/postgres -n notification-namespace -- psql -U prod_admin_nisha -d notification_db -c "SELECT * FROM notification_message;"
 
-# check kafka console logs
+Check kafka console logs
 
 kubectl exec -it deployment/kafka -n notification-namespace -- /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic notification-topic --from-beginning --timeout-ms 5000
 
