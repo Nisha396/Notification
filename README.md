@@ -227,7 +227,7 @@ kubectl exec -it deployment/kafka -n notification-namespace -- /opt/kafka/bin/ka
 🔹 CI Pipeline Run (GitHub Actions + OIDC + ECR)
 
 **GitHub Actions**
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3982283f-ef70-4931-b04b-cd6419c27cdf" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8e57b48d-6d73-41cb-809b-82701643c9e6" />
 **OIDC**
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/76db612f-4893-490a-a37a-c63979973bc2" />
 **ECR**
