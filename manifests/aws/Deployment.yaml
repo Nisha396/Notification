@@ -24,17 +24,17 @@ spec:
           ports:
            - containerPort: 8080
           env:
-            - name: SPRING_DATASOURCE_USERNAME
+            - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
                   name: notification-secret
                   key: username
-            - name: SPRING_DATASOURCE_PASSWORD
+            - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: notification-secret
                   key: password
-            - name: SPRING_DATASOURCE_URL
+            - name: POSTGRES_URL
               valueFrom:
                 configMapKeyRef:
                   name: notification-config
