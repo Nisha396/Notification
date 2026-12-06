@@ -39,6 +39,8 @@ spec:
                 configMapKeyRef:
                   name: notification-config
                   key: value
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
           resources:
             limits:
               memory: "512Mi"
