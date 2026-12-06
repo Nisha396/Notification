@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: notification-container
-          image: 379022718188.dkr.ecr.us-west-2.amazonaws.com/notification-repo:658737f04cf3b54ebe0d375a2e20507dc7f1f28c
+          image: 379022718188.dkr.ecr.us-west-2.amazonaws.com/notification-repo:456098e1581ab8a4d1e421f7060ce11bc12ca0e2
           imagePullPolicy: Always
           ports:
            - containerPort: 8080
