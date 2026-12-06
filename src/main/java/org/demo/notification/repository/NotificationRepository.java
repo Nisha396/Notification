@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 public interface NotificationRepository extends JpaRepository<NotificationMessage, Long> {
 
+    /** Added Insert query to add notification message to db **/
     @Transactional
     @Query(
             value = "INSERT INTO notification_message (sender,recipient, title, message, sent_at) VALUES (:sender, :recipient, :title, :message, :sentAt)" +
