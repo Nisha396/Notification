@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: my-container
-        image: nishabansal19/notification-service:89-404a24f7d0c8c7f7518fec47f86fecc57a62c872
+        image: nishabansal19/notification-service:90-9de1a18174e38cd4aa42e576d5be0c9cb428c4a2
         ports:
         - containerPort: 8080
         env:
