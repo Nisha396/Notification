@@ -3,6 +3,8 @@ name: Build, Scan & Push to ECR
 on:
   push:
     branches: [ "main" ]
+    paths-ignore:
+      - '**.md'
 
 permissions:
   id-token: write   # Required for AWS OIDC authentication
@@ -57,7 +59,7 @@ jobs:
           docker build -t ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG} .
           docker push ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
           
-  deploy-eks:
+  update-manifest:
     needs: [detect-changes, build-and-push]
     if: ${{ always() && (needs.detect-changes.outputs.code == 'true' || needs.detect-changes.outputs.manifests == 'true') && (needs.build-and-push.result == 'success' || needs.build-and-push.result == 'skipped') }}
     runs-on: ubuntu-latest
@@ -73,5 +75,5 @@ jobs:
           git config  user.name "github-actions"
           git config  user.email "github-actions@github.com"
           git add manifests/aws/Deployment.yaml
-          git commit -m "Update image tag to ${IMAGE_TAG}"
+          git commit -m "chore: update image tag to ${{ github.sha }} [skip ci]"
           git push

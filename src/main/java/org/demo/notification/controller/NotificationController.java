@@ -33,6 +33,7 @@ public class NotificationController {
         }
     }
 
+    /** Send Notification message to Kafka Queue **/
     @PostMapping("/api/v1/notify")
     public String sendNotificationMessage(@RequestBody NotificationMessage notificationMessage) {
         return notificationProducer.sendNotificationEvent(notificationMessage)

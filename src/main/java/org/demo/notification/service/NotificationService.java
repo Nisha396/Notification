@@ -13,6 +13,7 @@ public class NotificationService {
     @Autowired
     private NotificationRepository notificationRepository;
 
+    /** Consume message from Kafka Queue   **/
     public String sendNotification(NotificationMessage message) {
 
         if(message.getMessageId() != null) {
