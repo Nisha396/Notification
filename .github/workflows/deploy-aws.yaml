@@ -58,18 +58,12 @@ jobs:
         run: |
           docker build -t ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG} .
           docker push ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
-          
-  update-manifest:
-    needs: [detect-changes, build-and-push]
-    if: ${{ always() && (needs.detect-changes.outputs.code == 'true' || needs.detect-changes.outputs.manifests == 'true') && (needs.build-and-push.result == 'success' || needs.build-and-push.result == 'skipped') }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+
       - name: Update Image Tag in Deployment Manifest
-        run: | 
+        run: |
           sed -i "s|${ECR_REPOSITORY}:[^[:space:]]*|${ECR_REPOSITORY}:${IMAGE_TAG}|g" manifests/aws/Deployment.yaml
           git diff --color=always manifests/aws/Deployment.yaml
-        
+
       - name: Commit and push updated manifest
         run: |
           git config  user.name "github-actions"
